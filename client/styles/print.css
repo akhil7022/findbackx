@@ -1,0 +1,12 @@
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #root, #root * {
+    visibility: visible;
+    position: static;
+  }
+  #root {
+    page-break-inside: avoid;
+  }
+}

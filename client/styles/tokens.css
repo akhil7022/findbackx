@@ -1,0 +1,15 @@
+:root{
+  --brand:#1D3557; --brand-ink:#12233B; --accent:#E8A33D;
+  --success:#2A9D8F; --danger:#D64545; --warn:#B7791F;
+  --ink:#101828; --muted:#667085; --line:#E4E7EC;
+  --surface:#F9FAFB; --white:#FFFFFF;
+  --radius-card:10px; --radius-input:8px;
+  --shadow-sm:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.10);
+  --step-0:1rem; --step-1:1.25rem; --step-2:1.563rem; --step-3:1.953rem;
+}
+
+/* Status vocabulary */
+.status-unclaimed { background-color: var(--ink); opacity: 0.1; color: var(--ink); }
+.status-claim_pending { background-color: var(--warn); opacity: 0.1; color: var(--warn); }
+.status-claimed { background-color: var(--success); opacity: 0.1; color: var(--success); }
+.status-closed { background-color: var(--muted); opacity: 0.1; color: var(--muted); }

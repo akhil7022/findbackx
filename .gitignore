@@ -1,0 +1,10 @@
+**/node_modules/
+**/dist/
+**/.env
+**/.env.*
+!**/.env.example
+.vercel/
+npm-debug.log*
+/server/seed-atlas.js
+/server/seed-debug.js
+/server/test-seed.js
