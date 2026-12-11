@@ -63,8 +63,8 @@ The current backend test covers the health response only. Reporting, claim track
 The client and API can be deployed as two Vercel projects from the same private GitHub repository. The client uses `client/vercel.json` for SPA routing, and the API exports its Express app from `server/src/app.js`. Keep all `.env` files out of Git; the root `.gitignore` excludes them.
 
 1. Keep the frontend project's Root Directory set to `client`; note its deployed URL.
-2. Create another Vercel project from the same repository and set its Root Directory to `server`. Add `MONGODB_URI`, `JWT_SECRET`, `JWT_REFRESH_SECRET` (each at least 32 characters), `CLIENT_URL` (the frontend URL), `PUBLIC_BASE_URL` (the frontend URL), and `NODE_ENV=production` to the API project. Deploy it.
-3. Set `VITE_API_URL` in the frontend project's environment variables to the API project's base URL, then redeploy the frontend.
+2. Create another Vercel project from the same repository and set its Root Directory to `server`. Add `MONGODB_URI`, `JWT_SECRET`, `JWT_REFRESH_SECRET` (each at least 32 characters), `CLIENT_URL` (the frontend URL), `PUBLIC_BASE_URL` (the API URL), and `NODE_ENV=production` to the API project. Deploy it.
+3. Set `VITE_API_URL` in the frontend project's environment variables to the API project's base URL without a trailing slash, then redeploy the frontend.
 4. Confirm `GET <API project URL>/api/health` reports a connected database and test reporting, claims, and admin login from the deployed site.
 
 Do not put database credentials or JWT secrets in Git or the frontend project's environment variables.
