@@ -32,7 +32,7 @@ NODE_ENV=development
 PORT=3000
 MONGODB_URI=mongodb+srv://<user>:<password>@<cluster>/<database>
 MONGODB_DB_NAME=findback
-JWT_ACCESS_SECRET=<at-least-32-random-characters>
+JWT_SECRET=<at-least-32-random-characters>
 JWT_REFRESH_SECRET=<at-least-32-random-characters>
 CLIENT_URL=http://localhost:5173
 PUBLIC_BASE_URL=http://localhost:3000
@@ -58,17 +58,16 @@ cd ../server && npm test
 
 The current backend test covers the health response only. Reporting, claim tracking, QR rendering, protected admin scanning, and handover have been exercised against the running preview, but automated browser/database integration coverage remains a project gap.
 
-## Deploy to Vercel and Render
+## Deploy frontend and API to Vercel
 
-The repository includes a Render Blueprint for the API and Vercel SPA routing for the client. Keep all `.env` files out of Git; the root `.gitignore` excludes them.
+The client and API can be deployed as two Vercel projects from the same private GitHub repository. The client uses `client/vercel.json` for SPA routing, and the API exports its Express app from `server/src/app.js`. Keep all `.env` files out of Git; the root `.gitignore` excludes them.
 
-1. Push the project to a private GitHub repository.
-2. Import the repository in Vercel and set the Root Directory to `client`. Use the Vite defaults (`npm run build`, output directory `dist`) and deploy once to obtain the frontend URL.
-3. In Render, create a Blueprint from the repository using `render.yaml`. Enter the MongoDB Atlas connection string and the Vercel frontend URL for both `CLIENT_URL` and `PUBLIC_BASE_URL`. Render generates the JWT secrets.
-4. Copy the Render API service URL into the Vercel project's `VITE_API_URL` environment variable, then redeploy the client.
-5. Confirm `GET <Render API URL>/api/health` reports a connected database and test reporting, claims, and admin login from the deployed site.
+1. Keep the frontend project's Root Directory set to `client`; note its deployed URL.
+2. Create another Vercel project from the same repository and set its Root Directory to `server`. Add `MONGODB_URI`, `JWT_SECRET`, `JWT_REFRESH_SECRET` (each at least 32 characters), `CLIENT_URL` (the frontend URL), `PUBLIC_BASE_URL` (the frontend URL), and `NODE_ENV=production` to the API project. Deploy it.
+3. Set `VITE_API_URL` in the frontend project's environment variables to the API project's base URL, then redeploy the frontend.
+4. Confirm `GET <API project URL>/api/health` reports a connected database and test reporting, claims, and admin login from the deployed site.
 
-Before deploying, rotate the MongoDB Atlas database password currently used by the local environment file, then use the new connection string only in Render's environment settings. Configure Atlas Network Access to allow the Render service to connect. Do not put database credentials or JWT secrets in Git or Vercel.
+Do not put database credentials or JWT secrets in Git or the frontend project's environment variables.
 
 ## Project map
 

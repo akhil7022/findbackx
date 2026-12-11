@@ -14,7 +14,7 @@ export const setMongoConnected = (connected) => {
   mongoConnected = connected;
 };
 
-export const createApp = () => {
+export const createApp = (beforeRoutes) => {
   const app = express();
   app.use(express.json());
   app.use(cookieParser());
@@ -31,6 +31,7 @@ export const createApp = () => {
     credentials: true
   }));
   app.set('trust proxy', 1);
+  if (beforeRoutes) app.use(beforeRoutes);
 
   // Health check - no DB required
   app.get('/api/health', (req, res) => {
@@ -53,3 +54,31 @@ export const createApp = () => {
 
   return app;
 };
+
+let vercelDatabaseConnection;
+
+const ensureVercelDatabaseConnection = () => {
+  if (!vercelDatabaseConnection) {
+    const connection = Promise.all([
+      import('./config/env.js'),
+      import('./db/connect.js')
+    ])
+      .then(([{ config }, { connectDB }]) => connectDB(config.MONGODB_URI))
+      .then(() => setMongoConnected(true));
+
+    vercelDatabaseConnection = connection
+      .catch((error) => {
+        vercelDatabaseConnection = undefined;
+        throw error;
+      });
+  }
+
+  return vercelDatabaseConnection;
+};
+
+const initializeVercelDatabase = (req, res, next) => {
+  ensureVercelDatabaseConnection().then(() => next(), next);
+};
+
+const vercelApp = createApp(initializeVercelDatabase);
+export default vercelApp;
